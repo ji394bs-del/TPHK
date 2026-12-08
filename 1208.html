@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>九份阿蘭草仔粿 - 同仁團購統計單</title>
+  <style>
+    :root {
+      --primary: #2e6f40;
+      --primary-light: #e8f3eb;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", sans-serif; }
+    body { background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .header { background: linear-gradient(135deg, #2e6f40, #1b4332); color: white; padding: 24px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .header h1 { margin: 0 0 8px 0; font-size: 1.6rem; }
+    .header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; margin-top: 10px; margin-right: 6px; }
+    .card { background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+    .card h2 { margin-top: 0; font-size: 1.2rem; color: var(--primary); border-bottom: 2px solid var(--primary-light); padding-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.9rem; }
+    input[type="text"], input[type="number"] { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+    .menu-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; background: #fcfdfc; }
+    .menu-item .name { font-weight: bold; font-size: 1.05rem; margin-bottom: 4px; }
+    .menu-item .price { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+    .qty-control { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .qty-btn { width: 28px; height: 28px; border: none; background: var(--primary-light); color: var(--primary); font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 1.1rem; }
+    .qty-btn:hover { background: var(--primary); color: white; }
+    .qty-input { width: 50px !important; text-align: center; padding: 4px !important; }
+    .submit-bar { display: flex; justify-content: space-between; align-items: center; background: var(--primary-light); padding: 14px 18px; border-radius: 10px; margin-top: 16px; flex-wrap: wrap; gap: 10px; }
+    .total-preview { font-size: 1.1rem; font-weight: bold; color: var(--primary); }
+    .btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    .btn-outline { background: white; color: var(--primary); border: 1px solid var(--primary); padding: 6px 12px; font-size: 0.9rem; }
+    .btn-danger { background: #ef4444; padding: 4px 10px; font-size: 0.8rem; }
+    .summary-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: #f1f5f9; padding: 12px; border-radius: 8px; text-align: center; }
+    .stat-box .num { font-size: 1.4rem; font-weight: bold; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.85rem; color: #64748b; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+    th { background: #f8fafc; font-weight: 600; }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 活動標題區（可直接修改文字） -->
+  <div class="header">
+    <h1>🌿 九份阿蘭草仔粿｜同仁團購單</h1>
+    <p>手工現做古早味，Q彈外皮搭配飽滿內餡，當日下午茶或隔天早餐都適合！</p>
+    <div>
+      <span class="badge">📅 收單截止：本週四 15:00</span>
+      <span class="badge">📦 預計到貨：本週五 14:30</span>
+      <span class="badge">💰 單顆均一價 $20</span>
+    </div>
+  </div>
+
+  <!-- 填單區 -->
+  <div class="card">
+    <h2>1. 填寫訂購資料</h2>
+    <div class="grid-2">
+      <div>
+        <label for="buyerName">部門 / 姓名 *</label>
+        <input type="text" id="buyerName" placeholder="例如：總務部 - 王小明">
+      </div>
+      <div>
+        <label for="buyerNote">備註（選填）</label>
+        <input type="text" id="buyerNote" placeholder="例如：已轉帳後五碼 12345">
+      </div>
+    </div>
+
+    <label>選擇口味與數量（顆）</label>
+    <div class="menu-grid" id="menuContainer"></div>
+
+    <div class="submit-bar">
+      <div class="total-preview">本次小計：<span id="currentQty">0</span> 顆 ／ $<span id="currentTotal">0</span> 元</div>
+      <button class="btn" onclick="addOrder()">➕ 加入團購統計</button>
+    </div>
+  </div>
+
+  <!-- 統計總表區 -->
+  <div class="card">
+    <h2>2. 即時團購統計總表</h2>
+    <div class="summary-boxes" id="summaryBoxes"></div>
+
+    <div class="actions-row">
+      <button class="btn btn-outline" onclick="copyForLine()">📋 複製文字統計（貼 LINE 群組）</button>
+      <button class="btn btn-outline" onclick="exportCSV()">📥 匯出 Excel (CSV)</button>
+      <button class="btn btn-outline" style="color:#ef4444; border-color:#ef4444;" onclick="clearAll()">🗑️ 清空全部紀錄</button>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>訂購人</th>
+            <th>訂購明細</th>
+            <th>總顆數</th>
+            <th>應收金額</th>
+            <th>備註</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="orderTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ====== 可在此自由調整口味與單價 ======
+  const MENU = [
+    { id: 'radish', name: '菜脯米（鹹）', price: 20 },
+    { id: 'mung',   name: '鹹綠豆（鹹）', price: 20 },
+    { id: 'red',    name: '甜紅豆（甜）', price: 20 },
+    { id: 'pickled',name: '酸菜（鹹）',   price: 20 },
+    { id: 'taro',   name: '芋粿巧（鹹）', price: 20 }
+  ];
+
+  let orders = JSON.parse(localStorage.getItem('alan_caozai_orders') || '[]');
+
+  // 初始化菜單
+  function initMenu() {
+    const container = document.getElementById('menuContainer');
+    container.innerHTML = MENU.map(item => `
+      <div class="menu-item">
+        <div class="name">${item.name}</div>
+        <div class="price">$${item.price} / 顆</div>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+          <input type="number" class="qty-input" id="qty_${item.id}" value="0" min="0" onchange="updatePreview()">
+          <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function changeQty(id, delta) {
+    const input = document.getElementById(`qty_${id}`);
+    const val = Math.max(0, (parseInt(input.value) || 0) + delta);
+    input.value = val;
+    updatePreview();
+  }
+
+  function updatePreview() {
+    let totalQty = 0, totalAmt = 0;
+    MENU.forEach(item => {
+      const q = Math.max(0, parseInt(document.getElementById(`qty_${item.id}`).value) || 0);
+      totalQty += q;
+      totalAmt += q * item.price;
+    });
+    document.getElementById('currentQty').innerText = totalQty;
+    document.getElementById('currentTotal').innerText = totalAmt;
+  }
+
+  function addOrder() {
+    const name = document.getElementById('buyerName').value.trim();
+    const note = document.getElementById('buyerNote').value.trim();
+    if (!name) { alert('請填寫部門或姓名！'); return; }
+
+    const items = {};
+    let totalQty = 0, totalAmt = 0;
+    MENU.forEach(item => {
+      const q = Math.max(0, parseInt(document.getElementById(`qty_${item.id}`).value) || 0);
+      if (q > 0) {
+        items[item.id] = q;
+        totalQty += q;
+        totalAmt += q * item.price;
+      }
+    });
+
+    if (totalQty === 0) { alert('請至少選擇 1 顆草仔粿喔！'); return; }
+
+    orders.push({ id: Date.now(), name, note, items, totalQty, totalAmt });
+    saveAndRender();
+
+    // 重置表單
+    document.getElementById('buyerName').value = '';
+    document.getElementById('buyerNote').value = '';
+    MENU.forEach(item => document.getElementById(`qty_${item.id}`).value = 0);
+    updatePreview();
+  }
+
+  function deleteOrder(id) {
+    if (!confirm('確定要刪除這筆訂購紀錄嗎？')) return;
+    orders = orders.filter(o => o.id !== id);
+    saveAndRender();
+  }
+
+  function clearAll() {
+    if (!confirm('確定要清空所有團購紀錄嗎？此動作無法復原。')) return;
+    orders = [];
+    saveAndRender();
+  }
+
+  function saveAndRender() {
+    localStorage.setItem('alan_caozai_orders', JSON.stringify(orders));
+    renderSummary();
+    renderTable();
+  }
+
+  function renderSummary() {
+    const counts = {};
+    MENU.forEach(m => counts[m.id] = 0);
+    let grandQty = 0, grandAmt = 0;
+
+    orders.forEach(o => {
+      grandQty += o.totalQty;
+      grandAmt += o.totalAmt;
+      for (const [k, v] of Object.entries(o.items)) {
+        if (counts[k] !== undefined) counts[k] += v;
+      }
+    });
+
+    const boxes = MENU.map(m => `
+      <div class="stat-box">
+        <div class="num">${counts[m.id]}</div>
+        <div class="lbl">${m.name}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('summaryBoxes').innerHTML = boxes + `
+      <div class="stat-box" style="background:#e8f3eb;">
+        <div class="num">${grandQty} 顆</div>
+        <div class="lbl">總數量</div>
+      </div>
+      <div class="stat-box" style="background:#fef3c7;">
+        <div class="num" style="color:#d97706;">$${grandAmt}</div>
+        <div class="lbl">總金額</div>
+      </div>
+    `;
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('orderTableBody');
+    if (orders.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:20px;">目前尚無訂購紀錄</td></tr>';
+      return;
+    }
+    tbody.innerHTML = orders.map(o => {
+      const detail = MENU.filter(m => o.items[m.id] > 0)
+                         .map(m => `${m.name.split('（')[0]} x${o.items[m.id]}`)
+                         .join('、');
+      return `
+        <tr>
+          <td><strong>${o.name}</strong></td>
+          <td>${detail}</td>
+          <td>${o.totalQty} 顆</td>
+          <td>$${o.totalAmt}</td>
+          <td>${o.note || '-'}</td>
+          <td><button class="btn btn-danger" onclick="deleteOrder(${o.id})">刪除</button></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function copyForLine() {
+    if (orders.length === 0) { alert('目前沒有資料可複製！'); return; }
+    const counts = {};
+    MENU.forEach(m => counts[m.id] = 0);
+    let grandQty = 0, grandAmt = 0;
+    orders.forEach(o => {
+      grandQty += o.totalQty;
+      grandAmt += o.totalAmt;
+      for (const [k, v] of Object.entries(o.items)) counts[k] += v;
+    });
+
+    let text = `🌿【九份阿蘭草仔粿 團購統計】\n`;
+    MENU.forEach(m => { if (counts[m.id] > 0) text += `▪ ${m.name}：${counts[m.id]} 顆\n`; });
+    text += `------------------\n總計：${grandQty} 顆 ／ 共 $${grandAmt} 元\n\n【同仁明細】\n`;
+    orders.forEach((o, i) => {
+      const d = MENU.filter(m => o.items[m.id] > 0).map(m => `${m.name.split('（')[0]}*${o.items[m.id]}`).join('、');
+      text += `${i+1}. ${o.name}：${d}（$${o.totalAmt}）${o.note ? ' ['+o.note+']' : ''}\n`;
+    });
+
+    navigator.clipboard.writeText(text).then(() => alert('已複製統計清單，可直接貼到 LINE 群組！'));
+  }
+
+  function exportCSV() {
+    if (orders.length === 0) { alert('目前沒有資料可匯出！'); return; }
+    const headers = ['訂購人', ...MENU.map(m => m.name), '總顆數', '總金額', '備註'];
+    const rows = orders.map(o => [
+      `"${o.name}"`,
+      ...MENU.map(m => o.items[m.id] || 0),
+      o.totalQty,
+      o.totalAmt,
+      `"${o.note || ''}"`
+    ]);
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `阿蘭草仔粿團購統計_${new Date().toISOString().slice(0,10)}.csv`;
+    link.click();
+  }
+
+  initMenu();
+  saveAndRender();
+</script>
+</body>
+</html>
